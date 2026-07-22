@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INQUBE for People - Interactive Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --navy:#00234D;--navy2:#083A73;--blue:#0A4DA2;--blue2:#1A6BCB;--blueL:#5D97DE;
+  --teal:#0C9C74;--tealD:#0A6B50;--gold:#C98416;--coral:#D8542F;
+  --ink:#0E1B2C;--ink2:#26374C;--muted:#5A6A7D;--faint:#8493A4;
+  --line:#DCE3EC;--line2:#EDF1F6;
+  --wblue:#EAF1FB;--wblue2:#DBE9F9;--wteal:#E1F4EE;--wgold:#F9F0DE;--wcoral:#FBEBE5;--wpurp:#EDEBFA;
+  --page:#EAEEF3;--white:#fff;
+  --sans:'Inter',system-ui,sans-serif;--disp:'Space Grotesk',var(--sans);
+  --sh:0 1px 2px rgba(14,27,44,.05),0 10px 26px -16px rgba(14,27,44,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--page);line-height:1.5;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:40;background:rgba(0,35,77,.98);backdrop-filter:blur(6px);padding:0 22px}
+.htop{display:flex;align-items:center;gap:14px;height:56px}
+.brand{font-family:var(--disp);font-weight:700;color:#fff;font-size:16px;display:flex;align-items:center;gap:9px}
+.brand i{color:#6FD3B2}
+.brand span{font-weight:400;color:#A3BAD5;font-size:12px}
+.jbtn{margin-left:auto;background:#0C9C74;color:#fff;border:none;font-family:var(--disp);font-weight:600;font-size:13px;padding:9px 16px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.15s}
+.jbtn:hover{background:#0A855F}
+.tabs{display:flex;gap:4px;height:46px;align-items:stretch;overflow-x:auto}
+.tab{background:none;border:none;color:#B7C8DC;font-family:var(--sans);font-weight:600;font-size:13px;padding:0 15px;cursor:pointer;display:flex;align-items:center;gap:8px;border-bottom:2.5px solid transparent;white-space:nowrap;transition:.15s}
+.tab i{font-size:12px}
+.tab:hover{color:#fff}
+.tab.active{color:#fff;border-bottom-color:#6FD3B2}
+.tab .n{background:rgba(255,255,255,.14);width:18px;height:18px;border-radius:5px;font-family:var(--disp);font-size:10px;display:flex;align-items:center;justify-content:center}
+.tab.active .n{background:#0C9C74}
+main{max-width:1200px;margin:26px auto 70px;padding:0 20px}
+.panel{display:none;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.phead{margin-bottom:18px}
+.eyebrow{font-family:var(--disp);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+h1{font-family:var(--disp);font-weight:700;font-size:26px;color:var(--navy);letter-spacing:-.01em}
+.plede{color:var(--muted);font-size:14px;margin-top:5px;max-width:820px}
+.tile{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.t-blue{background:var(--wblue);color:var(--blue)}.t-teal{background:var(--wteal);color:var(--tealD)}
+.t-gold{background:var(--wgold);color:var(--gold)}.t-coral{background:var(--wcoral);color:var(--coral)}
+.t-purp{background:var(--wpurp);color:#4A3AA7}.t-navy{background:#DDE7F2;color:var(--navy)}
+.sectlabel{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:22px 0 12px;display:flex;align-items:center;gap:9px}
+.sectlabel i{color:var(--teal)}
+
+/* ---------- OVERVIEW hero ---------- */
+.hero{background:radial-gradient(900px 420px at 85% -20%,#0D4E9E 0%,transparent 60%),linear-gradient(135deg,#00234D,#083A73 60%,#0A4DA2);border-radius:20px;padding:26px 30px;color:#fff;display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;box-shadow:0 20px 50px -26px rgba(0,20,50,.5)}
+.hero .htag{font-family:var(--disp);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6FD3B2;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.hero h2{font-family:var(--disp);font-weight:700;font-size:33px;line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
+.hero h2 em{font-style:normal;color:#84D8BC}
+.hero p{font-size:14px;color:#D6E3F2;line-height:1.55;max-width:460px}
+.hchips{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.hchip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:6px 13px;font-size:11.5px;font-weight:600;color:#DCEAF7;display:flex;align-items:center;gap:6px}
+.hchip i{color:#84D8BC;font-size:11px}
+.miniarch{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ma-brain{background:rgba(132,216,188,.16);border:1.5px solid rgba(132,216,188,.5);border-radius:13px;padding:12px 18px;text-align:center}
+.ma-brain i{font-size:20px;color:#84D8BC}
+.ma-brain b{display:block;font-family:var(--disp);font-weight:600;font-size:13px;margin-top:5px}
+.ma-brain span{font-size:10px;color:#A3BAD5}
+.ma-split{display:flex;gap:12px;width:100%}
+.ma-face{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:11px;text-align:center}
+.ma-face i{font-size:16px;color:#fff}
+.ma-face b{display:block;font-family:var(--disp);font-weight:600;font-size:11.5px;margin-top:5px}
+.ma-face span{font-size:9px;color:#A3BAD5}
+.ma-line{color:rgba(132,216,188,.6);font-size:13px}
+
+/* shift framework */
+.shift{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--sh)}
+.shiftrow{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.shiftrow:last-child{border-bottom:none}
+.sfrom,.sto{border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px}
+.sfrom{background:var(--wcoral);color:#9E3A1C}
+.sto{background:var(--wteal);color:var(--tealD)}
+.sfrom i,.sto i{font-size:13px}
+.sarrow{color:var(--teal);font-size:16px}
+
+/* moves */
+.moves3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--sh);cursor:pointer;transition:.18s;position:relative;border-top:3px solid var(--teal)}
+.mcard:hover{transform:translateY(-3px);box-shadow:0 3px 6px rgba(14,27,44,.07),0 24px 48px -24px rgba(14,27,44,.34)}
+.mcard .mn{font-family:var(--disp);font-weight:700;font-size:15px;color:#fff;background:var(--teal);width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:13px}
+.mcard h3{font-family:var(--disp);font-weight:600;font-size:16px;color:var(--navy);margin-bottom:7px;line-height:1.2}
+.mcard .desc{font-size:12.5px;color:var(--ink2);line-height:1.45}
+.why{margin-top:13px;padding-top:13px;border-top:1px dashed var(--line);font-size:12px;color:var(--tealD);line-height:1.45;display:none}
+.why b{color:var(--ink)}
+.mcard.open .why{display:block}
+.mtoggle{position:absolute;top:16px;right:16px;color:var(--faint);font-size:13px;transition:.2s}
+.mcard.open .mtoggle{color:var(--teal);transform:rotate(45deg)}
+
+/* impact */
+.impact{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.icard{background:linear-gradient(135deg,#00234D,#0A4DA2);color:#fff;border-radius:14px;padding:15px;box-shadow:var(--sh)}
+.icard i{font-size:18px;color:#84D8BC}
+.icard b{display:block;font-family:var(--disp);font-weight:600;font-size:13px;margin-top:9px;line-height:1.25}
+.icard span{display:block;font-size:10.5px;color:#A3BAD5;margin-top:4px;line-height:1.3}
+
+/* 7 asks */
+.asks{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--sh)}
+.asks h4{font-family:var(--disp);font-weight:600;font-size:13px;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.askgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.ask{background:var(--wblue);border-radius:10px;padding:10px 8px;text-align:center;transition:.25s;border-bottom:2px solid transparent}
+.ask:hover{transform:translateY(-2px);border-bottom-color:var(--blue2)}
+.ask.hot{background:var(--teal);color:#fff;border-bottom-color:#fff}
+.ask i{font-size:15px;color:var(--blue)}.ask.hot i{color:#fff}
+.ask b{display:block;font-family:var(--disp);font-size:10px;margin-top:5px;color:var(--ink2)}.ask.hot b{color:#fff}
+.ask span{display:block;font-size:9px;color:var(--muted);margin-top:2px;line-height:1.2}.ask.hot span{color:#D6F1E8}
+
+/* ---------- copilot ---------- */
+.people{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.person{flex:1;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center}
+.avatar{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:17px;color:#fff;flex:none}
+.person.inv .avatar{background:linear-gradient(135deg,#0A4DA2,#1A6BCB)}
+.person.dist .avatar{background:linear-gradient(135deg,#0A6B50,#0C9C74)}
+.person .pn{font-family:var(--disp);font-weight:600;font-size:14px;color:var(--navy)}
+.person .pd{font-size:11px;color:var(--muted);line-height:1.35}
+.langtag{display:inline-flex;align-items:center;gap:5px;background:var(--wteal);color:var(--tealD);font-size:10px;font-weight:600;padding:2px 8px;border-radius:12px;margin-top:4px}
+.matchbar{background:var(--wteal);border:1px solid #C7E8DB;border-radius:11px;padding:8px 13px;font-size:11.5px;color:var(--tealD);font-weight:500;display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.matchbar i{font-size:14px}
+.scenbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.scen{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer;display:flex;align-items:center;gap:8px;transition:.15s}
+.scen:hover{border-color:var(--blue2);color:var(--blue)}
+.scen.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scen .sn{font-family:var(--disp);font-size:11px;opacity:.8}
+.copgrid{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.phone{width:280px;margin:0 auto;background:#0E1B2C;border-radius:34px;padding:11px;box-shadow:0 20px 44px -18px rgba(14,27,44,.5)}
+.phone .notch{width:100px;height:5px;background:#31435A;border-radius:3px;margin:3px auto 8px}
+.screen{background:#F4F7FB;border-radius:24px;overflow:hidden;height:520px;display:flex;flex-direction:column}
+.scr-top{background:linear-gradient(135deg,#00234D,#0A4DA2);color:#fff;padding:14px 15px 16px}
+.scr-top .app{font-family:var(--disp);font-weight:600;font-size:12px;display:flex;align-items:center;gap:7px;opacity:.85}
+.scr-top .app i{color:#6FD3B2}
+.scr-top .hi{font-size:16px;font-weight:600;margin-top:9px}
+.scr-top .hi span{font-family:var(--disp)}
+.scr-body{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:11px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}
+.scard .st{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.scard .st i{color:var(--teal)}
+.goalprog{height:8px;background:var(--line2);border-radius:5px;overflow:hidden;margin:9px 0 6px}
+.goalprog b{display:block;height:100%;background:linear-gradient(90deg,#0C9C74,#5FCBA8);border-radius:5px}
+.nudge{background:var(--wgold);border:1px solid #EEDCB7;border-radius:14px;padding:13px}
+.nudge.calm{background:var(--wblue);border-color:var(--wblue2)}
+.nudge .nh{font-family:var(--disp);font-weight:600;font-size:13px;color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.nudge.calm .nh{color:var(--blue)}
+.nudge p{font-size:12px;color:var(--ink2);line-height:1.4}
+.talkbtn{background:var(--teal);color:#fff;border:none;border-radius:11px;padding:11px;font-family:var(--sans);font-weight:600;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:default}
+.bignum{font-family:var(--disp);font-weight:700;font-size:24px;color:var(--navy)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.mini{font-size:10px;font-weight:600;padding:3px 8px;border-radius:10px;background:var(--wteal);color:var(--tealD)}
+.cop{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.cop-head{background:linear-gradient(135deg,#0A6B50,#0C9C74);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.cop-head .ci{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:15px}
+.cop-head b{font-family:var(--disp);font-weight:600;font-size:15px;display:block}
+.cop-head span{font-size:11px;color:#CFF0E5}
+.cop-body{padding:18px}
+.alert{background:var(--wcoral);border:1px solid #EED0C6;border-radius:11px;padding:10px 13px;display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12px;color:var(--coral);font-weight:600}
+.alert i{font-size:15px}
+.cop-title{font-family:var(--disp);font-weight:600;font-size:17px;color:var(--navy);margin-bottom:5px}
+.cop-why{font-size:12.5px;color:var(--ink2);line-height:1.5;background:var(--wblue);border-radius:11px;padding:11px 13px;margin-bottom:14px}
+.cop-why b{color:var(--ink)}
+.crow{display:flex;gap:12px;margin-bottom:12px}
+.cbox{flex:1;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.cbox .cl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.cbox .cl i{color:var(--teal)}
+.cbox p{font-size:12.5px;color:var(--ink);line-height:1.4;font-weight:500}
+.script{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px}
+.script .sl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#84D8BC;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.script .vern{font-size:15px;line-height:1.6;font-weight:500;margin-bottom:8px}
+.script .trans{font-size:11.5px;color:#B7C8DC;line-height:1.4;font-style:italic;border-top:1px solid rgba(255,255,255,.15);padding-top:8px}
+.actbtns{display:flex;gap:9px;margin-top:14px}
+.actbtn{flex:1;border-radius:10px;padding:10px;font-family:var(--sans);font-weight:600;font-size:12px;border:none;cursor:default;display:flex;align-items:center;justify-content:center;gap:7px}
+.actbtn.send{background:var(--teal);color:#fff}
+.actbtn.call{background:var(--wblue);color:var(--blue)}
+.answers-tag{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.atag{font-size:10px;font-weight:600;background:var(--wpurp);color:#4A3AA7;padding:4px 9px;border-radius:11px}
+
+/* ---------- ecosystem ---------- */
+.ecowrap{display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+.ecostack{display:flex;flex-direction:column;gap:11px}
+.ecolabel{font-family:var(--disp);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.sources{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.src{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;cursor:pointer;transition:.16s}
+.src:hover{border-color:var(--blue2);transform:translateY(-2px)}
+.src.active{border-color:var(--teal);background:var(--wteal);box-shadow:0 0 0 3px rgba(12,156,116,.12)}
+.src i{font-size:18px;color:var(--blue)}
+.src.active i{color:var(--tealD)}
+.src b{display:block;font-family:var(--disp);font-size:11.5px;color:var(--navy);margin-top:7px}
+.src span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.25}
+.arrow-d{text-align:center;color:var(--faint);font-size:14px}
+.ecobar{border-radius:12px;padding:13px 16px;display:flex;align-items:center;gap:12px;color:#fff;transition:.25s}
+.eco-aa{background:linear-gradient(135deg,#083A73,#0A4DA2)}
+.eco-view{background:linear-gradient(135deg,#00234D,#083A73)}
+.eco-brain{background:linear-gradient(135deg,#3B2E86,#5A4AC0)}
+.ecobar.pulse{box-shadow:0 0 0 4px rgba(12,156,116,.28);transform:scale(1.012)}
+.ecobar i{font-size:18px;flex:none}
+.ecobar b{font-family:var(--disp);font-weight:600;font-size:14px;display:block}
+.ecobar span{font-size:11px;opacity:.85;display:block}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:11px}
+.out.a{background:var(--wblue);border:1px solid var(--wblue2)}
+.out.c{background:var(--wteal);border:1px solid #C7E8DB}
+.out i{font-size:16px}.out.a i{color:var(--blue)}.out.c i{color:var(--tealD)}
+.out b{font-family:var(--disp);font-size:12.5px;color:var(--navy)}
+.out span{font-size:10px;color:var(--muted)}
+.eco-side{position:sticky;top:120px;display:flex;flex-direction:column;gap:14px}
+.builder{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 17px;box-shadow:var(--sh)}
+.builder h4{font-family:var(--disp);font-weight:600;font-size:13px;color:var(--navy);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.builder .bsub{font-size:11px;color:var(--muted);margin-bottom:12px}
+.brow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:12px;color:var(--muted)}
+.brow:last-child{border-bottom:none}
+.bcheck{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;font-size:11px;transition:.2s;flex:none}
+.brow.on .bcheck{background:var(--teal);border-color:var(--teal);color:#fff}
+.brow.on{color:var(--ink);font-weight:600}
+.bprog{margin-top:12px;height:7px;background:var(--line2);border-radius:5px;overflow:hidden}
+.bprog b{display:block;height:100%;background:linear-gradient(90deg,#0C9C74,#5FCBA8);border-radius:5px;width:25%;transition:width .4s}
+.bnote{font-size:10.5px;color:var(--tealD);margin-top:8px;font-weight:600;text-align:center}
+.eco-info{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--sh)}
+.eco-info h4{font-family:var(--disp);font-weight:600;font-size:15px;color:var(--navy);margin:11px 0 8px}
+.eco-info p{font-size:12.5px;color:var(--ink2);line-height:1.5}
+.eco-info .priv{margin-top:12px;background:var(--wteal);border-radius:10px;padding:10px 12px;font-size:11px;color:var(--tealD);line-height:1.4;display:flex;gap:9px}
+.eco-info .priv i{font-size:14px;margin-top:1px}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-top:14px}
+.cmpcard{border-radius:14px;padding:15px 17px;box-shadow:var(--sh)}
+.cmpcard.before{background:var(--wcoral);border:1px solid #EED0C6}
+.cmpcard.after{background:var(--wteal);border:1px solid #C7E8DB}
+.cmpcard .ct{font-family:var(--disp);font-weight:600;font-size:13px;margin-bottom:11px;display:flex;align-items:center;gap:8px}
+.cmpcard.before .ct{color:#9E3A1C}.cmpcard.after .ct{color:var(--tealD)}
+.silos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.silo{background:rgba(255,255,255,.7);border-radius:9px;padding:9px 10px;font-size:11px;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.silo i{color:var(--coral);font-size:12px}
+.beforenote{font-size:11px;color:#9E3A1C;font-weight:600;margin-top:10px;display:flex;align-items:center;gap:7px}
+.unified{background:rgba(255,255,255,.8);border-radius:9px;padding:12px;text-align:center}
+.unified i{font-size:22px;color:var(--tealD)}
+.unified b{display:block;font-family:var(--disp);font-weight:600;font-size:13px;color:var(--navy);margin-top:7px}
+.unified span{font-size:11px;color:var(--ink2);display:block;margin-top:3px;line-height:1.35}
+.afternote{font-size:11px;color:var(--tealD);font-weight:600;margin-top:10px;display:flex;align-items:center;gap:7px}
+.cmparrow{display:flex;align-items:center;color:var(--teal);font-size:20px}
+.unlocks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.unlock{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--sh)}
+.unlock i{font-size:15px;color:var(--teal)}
+.unlock b{display:block;font-family:var(--disp);font-weight:600;font-size:11.5px;color:var(--navy);margin-top:7px;line-height:1.25}
+
+/* ---------- investor CX ---------- */
+.cxwrap{display:grid;grid-template-columns:230px auto 1fr;gap:22px;align-items:start}
+.cxnav{display:flex;flex-direction:column;gap:9px}
+.cxbtn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center;transition:.15s;box-shadow:var(--sh)}
+.cxbtn:hover{border-color:var(--blue2)}
+.cxbtn.active{background:var(--navy);border-color:var(--navy)}
+.cxbtn .ci{width:34px;height:34px;border-radius:9px;background:var(--wblue);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.cxbtn.active .ci{background:rgba(255,255,255,.15);color:#6FD3B2}
+.cxbtn b{font-family:var(--disp);font-weight:600;font-size:13px;color:var(--navy);display:block}
+.cxbtn.active b{color:#fff}
+.cxbtn span{font-size:11px;color:var(--muted);line-height:1.3}
+.cxbtn.active span{color:#A3BAD5}
+.cxside{display:flex;flex-direction:column;gap:14px}
+.cxpanel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--sh)}
+.cxpanel h4{font-family:var(--disp);font-weight:600;font-size:13px;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.princ{display:flex;flex-direction:column;gap:11px}
+.princ .pr{display:flex;gap:11px;align-items:flex-start}
+.princ .pr .pi{width:30px;height:30px;border-radius:8px;background:var(--wteal);color:var(--tealD);display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.princ .pr b{font-family:var(--disp);font-weight:600;font-size:12.5px;color:var(--navy);display:block}
+.princ .pr span{font-size:11px;color:var(--muted);line-height:1.35}
+.bacmp{display:flex;flex-direction:column;gap:9px}
+.bacmp .barow{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:center;font-size:11px}
+.bacmp .bfrom{background:var(--wcoral);color:#9E3A1C;border-radius:8px;padding:8px 10px;font-weight:500}
+.bacmp .bto{background:var(--wteal);color:var(--tealD);border-radius:8px;padding:8px 10px;font-weight:600}
+.bacmp i{color:var(--teal);font-size:12px;text-align:center}
+
+/* judge */
+.judge{position:fixed;inset:0;z-index:60;display:none;background:rgba(0,20,45,.55);backdrop-filter:blur(3px)}
+.judge.on{display:block}
+.jcard{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(760px,92vw);background:#fff;border-radius:16px;box-shadow:0 30px 70px -20px rgba(0,10,30,.6);padding:20px 24px}
+.jtop{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.jbadge{background:var(--teal);color:#fff;font-family:var(--disp);font-weight:600;font-size:11px;padding:4px 11px;border-radius:20px;letter-spacing:.04em}
+.jdots{display:flex;gap:5px;margin-left:auto}
+.jdot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.jdot.on{background:var(--teal)}
+.jcard h3{font-family:var(--disp);font-weight:600;font-size:19px;color:var(--navy);margin-bottom:6px}
+.jcard p{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.jnav{display:flex;gap:10px;margin-top:16px;align-items:center}
+.jn{border:none;border-radius:10px;padding:10px 18px;font-family:var(--disp);font-weight:600;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.jn.next{background:var(--navy);color:#fff}.jn.next:hover{background:#083A73}
+.jn.prev{background:var(--line2);color:var(--ink2)}
+.jn.exit{margin-left:auto;background:none;color:var(--muted)}
+.jn.exit:hover{color:var(--coral)}
+
+@media(max-width:940px){
+  .copgrid,.ecowrap,.cxwrap,.hero{grid-template-columns:1fr}
+  .moves3,.sources,.impact,.unlocks{grid-template-columns:1fr 1fr}
+  .askgrid{grid-template-columns:repeat(4,1fr)}
+  .eco-side{position:static}
+  .cmp{grid-template-columns:1fr}.cmparrow{transform:rotate(90deg);justify-content:center}
+}
+@media(max-width:560px){.moves3,.sources,.impact,.unlocks,.askgrid,.shiftrow{grid-template-columns:1fr}.shiftrow{gap:6px}.sarrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="htop">
+    <div class="brand"><i class="fa-solid fa-diagram-project"></i> INQUBE for People <span>· Interactive Prototype</span></div>
+    <button class="jbtn" onclick="judgeStart()"><i class="fa-solid fa-play"></i> Judge Mode</button>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-tab="overview" onclick="setTab('overview')"><span class="n">1</span> Overview</button>
+    <button class="tab" data-tab="copilot" onclick="setTab('copilot')"><i class="fa-solid fa-headset"></i> INQUBE Copilot (live)</button>
+    <button class="tab" data-tab="ecosystem" onclick="setTab('ecosystem')"><i class="fa-solid fa-database"></i> Unified ecosystem</button>
+    <button class="tab" data-tab="investor" onclick="setTab('investor')"><i class="fa-solid fa-mobile-screen"></i> Investor experience</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="panel active" id="p-overview">
+    <div class="hero">
+      <div>
+        <div class="htag"><i class="fa-solid fa-bolt"></i> The big idea</div>
+        <h2>One brain. Two faces.<br><em>Zero channel conflict.</em></h2>
+        <p>A single FinAI system powers a simple app for the investor and a smart copilot for the distributor. Bajaj grows direct-to-customer and its 50,000 distributors sell more, at the same time.</p>
+        <div class="hchips">
+          <span class="hchip"><i class="fa-solid fa-brain"></i> INQUBE Engine</span>
+          <span class="hchip"><i class="fa-solid fa-mobile-screen"></i> Investor app</span>
+          <span class="hchip"><i class="fa-solid fa-headset"></i> Distributor copilot</span>
+        </div>
+      </div>
+      <div class="miniarch">
+        <div class="ma-brain"><i class="fa-solid fa-brain"></i><b>INQUBE Engine</b><span>the FinAI brain</span></div>
+        <div class="ma-line"><i class="fa-solid fa-arrows-split-up-and-left"></i></div>
+        <div class="ma-split">
+          <div class="ma-face"><i class="fa-solid fa-mobile-screen"></i><b>Investor</b><span>app experience</span></div>
+          <div class="ma-face"><i class="fa-solid fa-headset"></i><b>Distributor</b><span>INQUBE Copilot</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sectlabel"><i class="fa-solid fa-arrow-right-arrow-left"></i> The shift we drive</div>
+    <div class="shift">
+      <div class="shiftrow">
+        <div class="sfrom"><i class="fa-solid fa-box"></i> Product-led selling</div>
+        <div class="sarrow"><i class="fa-solid fa-arrow-right-long"></i></div>
+        <div class="sto"><i class="fa-solid fa-bullseye"></i> Goal-led guidance</div>
+      </div>
+      <div class="shiftrow">
+        <div class="sfrom"><i class="fa-solid fa-city"></i> Metro DIY investors</div>
+        <div class="sarrow"><i class="fa-solid fa-arrow-right-long"></i></div>
+        <div class="sto"><i class="fa-solid fa-map-location-dot"></i> Bharat, with trusted humans</div>
+      </div>
+      <div class="shiftrow">
+        <div class="sfrom"><i class="fa-solid fa-code-branch"></i> App OR advisor</div>
+        <div class="sarrow"><i class="fa-solid fa-arrow-right-long"></i></div>
+        <div class="sto"><i class="fa-solid fa-people-arrows"></i> App AND advisor, one journey</div>
+      </div>
+    </div>
+
+    <div class="sectlabel"><i class="fa-solid fa-list-check"></i> Three moves the AMC should make - tap a card for the "why"</div>
+    <div class="moves3">
+      <div class="mcard" onclick="toggleMove(this)">
+        <i class="fa-solid fa-plus mtoggle"></i>
+        <div class="mn">1</div>
+        <h3>Build one smart system &amp; unify all data</h3>
+        <div class="desc">A FinAI brain that reads each investor's full money picture (with consent) and a single live view instead of scattered records.</div>
+        <div class="why"><b>Why:</b> good personal advice is impossible if data is split across a bank here, an old investment there, and a distributor's private notes. Unify it, and everything else becomes possible.</div>
+      </div>
+      <div class="mcard" onclick="toggleMove(this)">
+        <i class="fa-solid fa-plus mtoggle"></i>
+        <div class="mn">2</div>
+        <h3>Put an AI copilot in every distributor's hand</h3>
+        <div class="desc">INQUBE Copilot tells each distributor who to call, what to say, and when, with a ready pitch in the investor's own language.</div>
+        <div class="why"><b>Why:</b> 50,000 distributors are how we win trust in smaller towns. Make them faster and sharper and they sell more Bajaj. The AI works for them, so they are never replaced.</div>
+      </div>
+      <div class="mcard" onclick="toggleMove(this)">
+        <i class="fa-solid fa-plus mtoggle"></i>
+        <div class="mn">3</div>
+        <h3>Connect app &amp; human into one journey</h3>
+        <div class="desc">An investor can do it themselves on the app and tap a trusted distributor the moment they need one, with no repeating.</div>
+        <div class="why"><b>Why:</b> some customers self-serve, some need a person, most need both at different moments. Letting them switch smoothly is how first-timers actually invest.</div>
+      </div>
+    </div>
+
+    <div class="sectlabel"><i class="fa-solid fa-star"></i> What it unlocks</div>
+    <div class="impact">
+      <div class="icard"><i class="fa-solid fa-user-gear"></i><b>50,000 distributors</b><span>made sharper, not sidelined</span></div>
+      <div class="icard"><i class="fa-solid fa-mobile-screen"></i><b>70M+ app users</b><span>a ready base to build on</span></div>
+      <div class="icard"><i class="fa-solid fa-map-location-dot"></i><b>B30 market</b><span>finally unlocked, at scale</span></div>
+      <div class="icard"><i class="fa-solid fa-code-branch"></i><b>Direct + distributor</b><span>growing together, not apart</span></div>
+    </div>
+
+    <div class="sectlabel"><i class="fa-solid fa-clipboard-check"></i> Everything the case asks for - answered in this prototype</div>
+    <div class="asks">
+      <div class="askgrid" id="askgrid">
+        <div class="ask"><i class="fa-solid fa-list-ol"></i><b>Q1</b><span>Top-3 moves</span></div>
+        <div class="ask"><i class="fa-solid fa-robot"></i><b>Q2</b><span>FinAI engine</span></div>
+        <div class="ask"><i class="fa-solid fa-user-plus"></i><b>Q3</b><span>Augment MFDs</span></div>
+        <div class="ask"><i class="fa-solid fa-shuffle"></i><b>Q4</b><span>Hybrid model</span></div>
+        <div class="ask"><i class="fa-solid fa-database"></i><b>Q5</b><span>Unified data</span></div>
+        <div class="ask"><i class="fa-solid fa-mobile-screen-button"></i><b>Q6</b><span>CX transform</span></div>
+        <div class="ask"><i class="fa-solid fa-handshake-angle"></i><b>Q7</b><span>Partnerships</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COPILOT ============ -->
+  <section class="panel" id="p-copilot">
+    <div class="phead">
+      <div class="eyebrow"><i class="fa-solid fa-headset"></i> The copilot in action</div>
+      <h1>How INQUBE Copilot connects an investor to the right distributor</h1>
+    </div>
+    <div class="people">
+      <div class="person inv">
+        <div class="avatar">R</div>
+        <div><div class="pn">Ramesh Kumar · 34</div><div class="pd">Bhopal · small-business owner · first-time investor</div>
+          <span class="langtag"><i class="fa-solid fa-language"></i> Speaks Hindi</span></div>
+      </div>
+      <div class="person dist">
+        <div class="avatar">P</div>
+        <div><div class="pn">Priya Sharma</div><div class="pd">Bajaj distributor · Bhopal</div>
+          <span class="langtag"><i class="fa-solid fa-language"></i> Speaks Hindi</span></div>
+      </div>
+    </div>
+    <div class="matchbar"><i class="fa-solid fa-arrows-to-circle"></i> The copilot matched Ramesh to a distributor who speaks <b>his</b> language and knows his city, so every message lands in Hindi, the way he trusts.</div>
+    <div class="scenbar" id="scenbar"></div>
+    <div class="copgrid">
+      <div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="scr-top">
+              <div class="app"><i class="fa-solid fa-diamond"></i> Bajaj Finserv · Investments</div>
+              <div class="hi">Namaste, <span>Ramesh</span> 👋</div>
+            </div>
+            <div class="scr-body" id="inv-screen"></div>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:10px"><i class="fa-solid fa-mobile-screen"></i> What Ramesh sees</p>
+      </div>
+      <div class="cop">
+        <div class="cop-head">
+          <div class="ci"><i class="fa-solid fa-headset"></i></div>
+          <div><b>INQUBE Copilot</b><span>Priya's screen · Bhopal book</span></div>
+        </div>
+        <div class="cop-body" id="cop-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ECOSYSTEM ============ -->
+  <section class="panel" id="p-ecosystem">
+    <div class="phead">
+      <div class="eyebrow"><i class="fa-solid fa-database"></i> The engine room</div>
+      <h1>The unified data ecosystem - how it actually works</h1>
+      <p class="plede">Today a customer's information is scattered. We bring it into one live view, with their consent, so the brain, the app and the distributor all see the same picture. Tap each source to connect it and watch the 360&deg; view build.</p>
+    </div>
+    <div class="ecowrap">
+      <div class="ecostack">
+        <div class="ecolabel">Data sources - shared only with the customer's consent</div>
+        <div class="sources" id="sources">
+          <div class="src active" data-src="bank" onclick="ecoSelect('bank')"><i class="fa-solid fa-building-columns"></i><b>Bank account</b><span>income &amp; spends</span></div>
+          <div class="src" data-src="invest" onclick="ecoSelect('invest')"><i class="fa-solid fa-chart-pie"></i><b>Existing investments</b><span>MFs, deposits</span></div>
+          <div class="src" data-src="behaviour" onclick="ecoSelect('behaviour')"><i class="fa-solid fa-hand-pointer"></i><b>App behaviour</b><span>goals, hesitation</span></div>
+          <div class="src" data-src="group" onclick="ecoSelect('group')"><i class="fa-solid fa-layer-group"></i><b>Bajaj group</b><span>relationship view</span></div>
+        </div>
+        <div class="arrow-d"><i class="fa-solid fa-arrow-down-long"></i></div>
+        <div class="ecobar eco-aa" id="bar-aa"><i class="fa-solid fa-shield-halved"></i><div><b>Account Aggregator - the consent gateway</b><span>RBI-regulated · one-tap consent · privacy-safe (India's public data rails)</span></div></div>
+        <div class="arrow-d"><i class="fa-solid fa-arrow-down-long"></i></div>
+        <div class="ecobar eco-view" id="bar-view"><i class="fa-solid fa-layer-group"></i><div><b>One unified, real-time view of the customer</b><span>the single source of truth the app and the distributor both read</span></div></div>
+        <div class="arrow-d"><i class="fa-solid fa-arrow-down-long"></i></div>
+        <div class="ecobar eco-brain" id="bar-brain"><i class="fa-solid fa-brain"></i><div><b>INQUBE Engine - the FinAI brain</b><span>turns the data into plans, nudges, pitches &amp; alerts</span></div></div>
+        <div class="arrow-d"><i class="fa-solid fa-arrow-down-long"></i></div>
+        <div class="outs">
+          <div class="out a"><i class="fa-solid fa-mobile-screen"></i><div><b>Investor app</b><span>personal &amp; vernacular</span></div></div>
+          <div class="out c"><i class="fa-solid fa-headset"></i><div><b>INQUBE Copilot</b><span>same live view for the distributor</span></div></div>
+        </div>
+      </div>
+      <div class="eco-side">
+        <div class="builder">
+          <h4><i class="fa-solid fa-circle-nodes"></i> Building Ramesh's 360&deg; view</h4>
+          <div class="bsub">Each source you connect adds to one complete picture.</div>
+          <div class="brow on" id="b-bank"><span class="bcheck"><i class="fa-solid fa-check"></i></span> Bank account</div>
+          <div class="brow" id="b-invest"><span class="bcheck"><i class="fa-solid fa-check"></i></span> Existing investments</div>
+          <div class="brow" id="b-behaviour"><span class="bcheck"><i class="fa-solid fa-check"></i></span> App behaviour</div>
+          <div class="brow" id="b-group"><span class="bcheck"><i class="fa-solid fa-check"></i></span> Bajaj group relationship</div>
+          <div class="bprog"><b id="bprog"></b></div>
+          <div class="bnote" id="bnote"></div>
+        </div>
+        <div class="eco-info" id="eco-info"></div>
+      </div>
+    </div>
+
+    <div class="sectlabel"><i class="fa-solid fa-arrows-left-right"></i> From scattered to unified</div>
+    <div class="cmp">
+      <div class="cmpcard before">
+        <div class="ct"><i class="fa-solid fa-triangle-exclamation"></i> Today - scattered</div>
+        <div class="silos">
+          <div class="silo"><i class="fa-solid fa-building-columns"></i> Bank</div>
+          <div class="silo"><i class="fa-solid fa-chart-pie"></i> Old investments</div>
+          <div class="silo"><i class="fa-solid fa-note-sticky"></i> App notes</div>
+          <div class="silo"><i class="fa-solid fa-book"></i> Distributor's diary</div>
+        </div>
+        <div class="beforenote"><i class="fa-solid fa-circle-xmark"></i> No one sees the full picture.</div>
+      </div>
+      <div class="cmparrow"><i class="fa-solid fa-arrow-right-long"></i></div>
+      <div class="cmpcard after">
+        <div class="ct"><i class="fa-solid fa-circle-check"></i> With INQUBE - unified</div>
+        <div class="unified"><i class="fa-solid fa-layer-group"></i><b>One live 360&deg; view</b><span>the brain, the app and the distributor all read the same truth</span></div>
+        <div class="afternote"><i class="fa-solid fa-circle-check"></i> Everyone acts on the same, current picture.</div>
+      </div>
+    </div>
+
+    <div class="sectlabel"><i class="fa-solid fa-unlock-keyhole"></i> What the unified view unlocks</div>
+    <div class="unlocks">
+      <div class="unlock"><i class="fa-solid fa-clock"></i><b>The right nudge at the right moment</b></div>
+      <div class="unlock"><i class="fa-solid fa-chart-line"></i><b>Advice on the whole picture</b></div>
+      <div class="unlock"><i class="fa-solid fa-people-arrows"></i><b>Seamless human handoff</b></div>
+      <div class="unlock"><i class="fa-solid fa-lock"></i><b>Private &amp; compliant by design</b></div>
+    </div>
+  </section>
+
+  <!-- ============ INVESTOR CX ============ -->
+  <section class="panel" id="p-investor">
+    <div class="phead">
+      <div class="eyebrow"><i class="fa-solid fa-mobile-screen"></i> Customer experience transformation</div>
+      <h1>The investor app - simple, goal-based, in your language</h1>
+      <p class="plede">Not products and jargon, but goals, plain language and a trusted human one tap away. Tap through the screens, and see why it works on the right.</p>
+    </div>
+    <div class="cxwrap">
+      <div class="cxnav" id="cxnav">
+        <button class="cxbtn active" onclick="setPhone('home')"><span class="ci"><i class="fa-solid fa-house"></i></span><span><b>Home</b><span>goal-based, personal</span></span></button>
+        <button class="cxbtn" onclick="setPhone('goal')"><span class="ci"><i class="fa-solid fa-bullseye"></i></span><span><b>My goal</b><span>a plan you understand</span></span></button>
+        <button class="cxbtn" onclick="setPhone('health')"><span class="ci"><i class="fa-solid fa-heart-pulse"></i></span><span><b>Portfolio health</b><span>plain-language check</span></span></button>
+        <button class="cxbtn" onclick="setPhone('nudge')"><span class="ci"><i class="fa-solid fa-bell"></i></span><span><b>Smart nudge</b><span>right thing, right moment</span></span></button>
+        <button class="cxbtn" onclick="setPhone('talk')"><span class="ci"><i class="fa-solid fa-headset"></i></span><span><b>Talk to a human</b><span>seamless handoff</span></span></button>
+      </div>
+      <div style="display:flex;justify-content:center">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="scr-top">
+              <div class="app"><i class="fa-solid fa-diamond"></i> Bajaj Finserv · Investments</div>
+              <div class="hi">Namaste, <span>Ramesh</span> 👋</div>
+            </div>
+            <div class="scr-body" id="cx-screen"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cxside">
+        <div class="cxpanel">
+          <h4><i class="fa-solid fa-compass-drafting"></i> Why this experience works</h4>
+          <div class="princ">
+            <div class="pr"><span class="pi"><i class="fa-solid fa-bullseye"></i></span><div><b>Goal-based, not product-based</b><span>He picks "my daughter's education," not "large-cap fund."</span></div></div>
+            <div class="pr"><span class="pi"><i class="fa-solid fa-language"></i></span><div><b>His language, no jargon</b><span>Everything in Hindi, in plain words he trusts.</span></div></div>
+            <div class="pr"><span class="pi"><i class="fa-solid fa-shield-heart"></i></span><div><b>Behavioural, not pushy</b><span>Nudges that keep him calm and invested, not selling harder.</span></div></div>
+            <div class="pr"><span class="pi"><i class="fa-solid fa-headset"></i></span><div><b>A human, one tap away</b><span>Priya is always there for the moments that need trust.</span></div></div>
+          </div>
+        </div>
+        <div class="cxpanel">
+          <h4><i class="fa-solid fa-arrows-left-right"></i> Traditional app vs INQUBE</h4>
+          <div class="bacmp">
+            <div class="barow"><div class="bfrom">A list of products</div><i class="fa-solid fa-arrow-right"></i><div class="bto">Your goals</div></div>
+            <div class="barow"><div class="bfrom">English &amp; jargon</div><i class="fa-solid fa-arrow-right"></i><div class="bto">Your language</div></div>
+            <div class="barow"><div class="bfrom">Alone with an app</div><i class="fa-solid fa-arrow-right"></i><div class="bto">A person on tap</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- JUDGE OVERLAY -->
+<div class="judge" id="judge">
+  <div class="jcard">
+    <div class="jtop"><span class="jbadge" id="j-badge">Step 1</span><div class="jdots" id="j-dots"></div></div>
+    <h3 id="j-title"></h3>
+    <p id="j-text"></p>
+    <div class="jnav">
+      <button class="jn prev" onclick="judgePrev()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <button class="jn next" onclick="judgeNext()">Next <i class="fa-solid fa-arrow-right"></i></button>
+      <button class="jn exit" onclick="judgeExit()"><i class="fa-solid fa-xmark"></i> Exit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function setTab(t){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p-'+t).classList.add('active');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMove(el){el.classList.toggle('open');}
+function expandAll(){document.querySelectorAll('.mcard').forEach(m=>m.classList.add('open'));}
+function highlightAsks(){document.querySelectorAll('.ask').forEach(a=>a.classList.add('hot'));
+  setTimeout(()=>document.querySelectorAll('.ask').forEach(a=>a.classList.remove('hot')),2400);}
+
+/* ---------- copilot ---------- */
+const SC = [
+ {key:'onboard', tab:'1', label:'New customer', asks:['Q6 CX','Q4 Hybrid'],
+  inv:`<div class="scard"><div class="st"><i class="fa-solid fa-seedling"></i> Getting started</div>
+        <p style="font-size:13px;color:var(--ink2);line-height:1.45">Let's start with a goal, not a product. What are you saving for?</p>
+        <div class="chiprow"><span class="mini">Child's education</span><span class="mini">Retirement</span><span class="mini">A home</span></div></div>
+      <div class="nudge calm"><div class="nh"><i class="fa-solid fa-user-check"></i> Prefer a person?</div>
+        <p>Priya, a Bajaj expert near you who speaks Hindi, is available to guide you.</p></div>
+      <button class="talkbtn"><i class="fa-solid fa-comments"></i> Chat with Priya (Hindi)</button>`,
+  cop:{alert:'', title:'New lead · Ramesh K.', why:`First-time investor in <b>Bhopal</b>, opened the app and is exploring a <b>child-education</b> goal. Speaks Hindi - routed to you for a warm, local first touch.`,
+       whatDo:'Introduce yourself &amp; offer to help him start', channel:'WhatsApp',
+       vern:'नमस्ते रमेश जी! मैं प्रिया, Bajaj से. निवेश शुरू करने में मदद चाहिए तो जरूर बताइए.',
+       trans:'Hello Ramesh! I am Priya from Bajaj. Do tell me if you would like help starting your investment.'}},
+ {key:'goal', tab:'2', label:'Sets a goal', asks:['Q2 FinAI','Q6 CX'],
+  inv:`<div class="scard"><div class="st"><i class="fa-solid fa-bullseye"></i> Your goal</div>
+        <div style="font-family:var(--disp);font-weight:600;font-size:15px;color:var(--navy)">Daughter's education</div>
+        <div style="font-size:12px;color:var(--muted);margin:2px 0 8px">Target · ₹15,00,000 by 2038</div>
+        <div class="goalprog"><b style="width:8%"></b></div>
+        <div style="font-size:12px;color:var(--ink2)">Suggested plan: <b>₹6,500 / month</b> SIP</div></div>
+      <div class="nudge calm"><div class="nh"><i class="fa-solid fa-wand-magic-sparkles"></i> Made for you</div>
+        <p>This plan fits your income and timeline. Priya has sent a simple illustration in Hindi.</p></div>`,
+  cop:{alert:'', title:'Goal captured - plan ready', why:`Ramesh set: <b>₹15,00,000 for his daughter's education by 2038</b>. The engine built a suitable SIP plan and a benefit illustration for you to share.`,
+       whatDo:'Share the SIP plan &amp; illustration', channel:'WhatsApp',
+       vern:'₹6,500 हर महीने की SIP से 2038 तक आपका लक्ष्य पूरा हो जाएगा. मैं illustration भेज रही हूँ.',
+       trans:'A ₹6,500/month SIP will reach your goal by 2038. I am sending you the illustration.'}},
+ {key:'bonus', tab:'3', label:'Bonus arrives', asks:['Q5 Data','Q2 FinAI'],
+  inv:`<div class="nudge"><div class="nh"><i class="fa-solid fa-gift"></i> A smart idea</div>
+        <p>You recently received a bonus. Putting a part of it toward your daughter's goal could bring it <b>about 1 year closer</b>. Want to explore?</p></div>
+      <div class="scard"><div class="st"><i class="fa-solid fa-bullseye"></i> Education goal</div>
+        <div class="goalprog"><b style="width:14%"></b></div>
+        <div style="font-size:12px;color:var(--ink2)">A one-time top-up of <b>₹25,000</b> keeps you ahead of plan.</div></div>`,
+  cop:{alert:'', title:'Opportunity · surplus detected', why:`With Ramesh's consent, his linked account shows a <b>₹50,000 credit</b>. A good, well-timed moment to suggest a top-up to the education goal - helpful, not pushy.`,
+       whatDo:'Suggest a one-time top-up', channel:'WhatsApp',
+       vern:'रमेश जी, बोनस मिला है. उसका थोड़ा हिस्सा बेटी की पढ़ाई के लक्ष्य में लगाएँ? लक्ष्य जल्दी पूरा होगा.',
+       trans:'Ramesh, you received a bonus. Shall we put a part into your daughter\'s education goal? It will reach the target sooner.'}},
+ {key:'dip', tab:'4', label:'Market dips', asks:['Q3 Augment','Q4 Hybrid'], alert:true,
+  inv:`<div class="nudge calm"><div class="nh"><i class="fa-solid fa-shield-heart"></i> Stay the course</div>
+        <p>Markets are down today. Your SIP is now buying <b>more units at a lower price</b>, which is how long-term investors win. No action needed.</p></div>
+      <button class="talkbtn"><i class="fa-solid fa-phone"></i> Talk to Priya now</button>
+      <div class="scard"><div class="st"><i class="fa-solid fa-heart-pulse"></i> Your goal is safe</div>
+        <p style="font-size:12px;color:var(--ink2)">A short dip does not change a 2038 plan. You are still on track.</p></div>`,
+  cop:{alert:'ACTION NEEDED - call today', title:'SIP at risk · market down 6%', why:`Ramesh opened "stop SIP" <b>twice today</b>. First-timers panic in dips - this is the moment that decides whether he stays invested. A 2-minute reassurance call retains the SIP and the AUM.`,
+       whatDo:'Call &amp; reassure - do not stop the SIP', channel:'Call',
+       vern:'चिंता न करें! बाजार नीचे है, यानी आपकी SIP अभी सस्ते में ज़्यादा यूनिट्स खरीद रही है. रोकें नहीं, यही सही है.',
+       trans:'Don\'t worry! A falling market means your SIP is buying more units cheaply now. Please don\'t stop - this is exactly the right thing.'}},
+ {key:'review', tab:'5', label:'Quarterly review', asks:['Q3 Augment','Q2 FinAI'],
+  inv:`<div class="scard"><div class="st"><i class="fa-solid fa-heart-pulse"></i> Portfolio health</div>
+        <div style="display:flex;align-items:center;gap:10px;margin:4px 0"><span class="bignum" style="color:var(--teal)">On track</span></div>
+        <div style="font-size:12px;color:var(--ink2)">Up <b>9%</b> since you started · goal <b>62% funded</b></div>
+        <div class="goalprog"><b style="width:62%"></b></div></div>
+      <div class="nudge calm"><div class="nh"><i class="fa-solid fa-mug-hot"></i> A quick hello</div>
+        <p>Priya would like to check in and answer any questions. All is well.</p></div>`,
+  cop:{alert:'', title:'5-second review · talking points', why:`Ramesh is <b>on track</b> - up 9% since start, goal 62% funded. A proactive, friendly check-in deepens trust and opens a gentle cross-sell later.`,
+       whatDo:'Proactive check-in', channel:'WhatsApp',
+       vern:'रमेश जी, सब कुछ बढ़िया चल रहा है! आपका लक्ष्य 62% पूरा हो चुका है. एक बार बात करें?',
+       trans:'Ramesh, everything is going well! Your goal is 62% funded. Shall we have a quick chat?'}}
+];
+function buildScenBar(){
+  document.getElementById('scenbar').innerHTML = SC.map(s=>`<button class="scen" data-key="${s.key}" onclick="runScenario('${s.key}')"><span class="sn">${s.tab}</span> ${s.label}</button>`).join('');
+}
+function runScenario(key){
+  const s = SC.find(x=>x.key===key); if(!s) return;
+  document.querySelectorAll('.scen').forEach(b=>b.classList.toggle('active',b.dataset.key===key));
+  document.getElementById('inv-screen').innerHTML = s.inv;
+  const c=s.cop;
+  document.getElementById('cop-body').innerHTML = `
+    ${c.alert?`<div class="alert"><i class="fa-solid fa-triangle-exclamation"></i> ${c.alert}</div>`:''}
+    <div class="cop-title">${c.title}</div>
+    <div class="cop-why">${c.why}</div>
+    <div class="crow">
+      <div class="cbox"><div class="cl"><i class="fa-solid fa-bolt"></i> Suggested action</div><p>${c.whatDo}</p></div>
+      <div class="cbox"><div class="cl"><i class="fa-solid fa-paper-plane"></i> Best channel</div><p>${c.channel}</p></div>
+    </div>
+    <div class="script">
+      <div class="sl"><i class="fa-solid fa-language"></i> Ready-to-send · in Ramesh's language</div>
+      <div class="vern">${c.vern}</div>
+      <div class="trans"><i class="fa-solid fa-arrow-right-long"></i> ${c.trans}</div>
+    </div>
+    <div class="actbtns">
+      <button class="actbtn send"><i class="fa-solid fa-paper-plane"></i> Send in Hindi</button>
+      <button class="actbtn call"><i class="fa-solid fa-phone"></i> Call Ramesh</button>
+    </div>
+    <div class="answers-tag">${s.asks.map(a=>`<span class="atag">${a}</span>`).join('')}</div>`;
+}
+
+/* ---------- ecosystem ---------- */
+const ECO = {
+ bank:{icon:'fa-building-columns',t:'t-blue',h:'Bank account',
+   p:'Salary, business income and spending patterns show how much Ramesh can comfortably invest and when surplus arrives, so plans are realistic, not guesses.',
+   priv:'Shared only after Ramesh gives one-tap consent; the aggregator passes data, it cannot read it.'},
+ invest:{icon:'fa-chart-pie',t:'t-teal',h:'Existing investments',
+   p:'Any deposits or funds he already holds let the engine avoid overlap, spot gaps and advise on his whole picture, not just what Bajaj sells.',
+   priv:'Consent-based and revocable at any time; the customer stays in control.'},
+ behaviour:{icon:'fa-hand-pointer',t:'t-gold',h:'App behaviour',
+   p:'What Ramesh taps, where he hesitates, and when he looks at "stop SIP" reveals his emotions. This is what lets the copilot act at the exact right moment.',
+   priv:'Used to help, not to sell harder; every nudge is suitability-checked.'},
+ group:{icon:'fa-layer-group',t:'t-purp',h:'Bajaj group relationship',
+   p:'A single view across the Bajaj Finserv relationship (with consent) means the distributor and app already understand him, with no repeating and smarter cross-sell later.',
+   priv:'Governed by the DPDP Act; explainable and human-in-the-loop by design.'}
+};
+const connected = new Set(['bank']);
+function ecoSelect(key){
+  document.querySelectorAll('.src').forEach(s=>s.classList.toggle('active',s.dataset.src===key));
+  connected.add(key);
+  ['bank','invest','behaviour','group'].forEach(k=>{
+    document.getElementById('b-'+k).classList.toggle('on',connected.has(k));
+  });
+  const pct = Math.round(connected.size/4*100);
+  document.getElementById('bprog').style.width = pct+'%';
+  document.getElementById('bnote').textContent = connected.size===4 ? 'Complete 360° view - the copilot now sees everything.' : (connected.size+' of 4 connected - keep going.');
+  ['bar-aa','bar-view','bar-brain'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    setTimeout(()=>{el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),450);}, i*160);
+  });
+  const e=ECO[key];
+  document.getElementById('eco-info').innerHTML=`
+    <div class="tile ${e.t}"><i class="fa-solid ${e.icon}"></i></div>
+    <h4>${e.h}</h4><p>${e.p}</p>
+    <div class="priv"><i class="fa-solid fa-lock"></i><span>${e.priv}</span></div>`;
+}
+
+/* ---------- investor CX ---------- */
+const CX = {
+ home:`<div class="scard"><div class="st"><i class="fa-solid fa-bullseye"></i> Your goal</div>
+        <div style="font-family:var(--disp);font-weight:600;font-size:15px;color:var(--navy)">Daughter's education</div>
+        <div class="goalprog"><b style="width:62%"></b></div>
+        <div style="font-size:12px;color:var(--ink2)">62% funded · on track for 2038</div></div>
+      <div class="scard"><div class="st"><i class="fa-solid fa-wand-magic-sparkles"></i> For you today</div>
+        <p style="font-size:12.5px;color:var(--ink2);line-height:1.4">A small top-up this month keeps you ahead of plan.</p></div>
+      <button class="talkbtn"><i class="fa-solid fa-headset"></i> Priya is here to help (Hindi)</button>`,
+ goal:`<div class="scard"><div class="st"><i class="fa-solid fa-bullseye"></i> Daughter's education</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">₹15,00,000 · by 2038</div>
+        <div class="goalprog"><b style="width:62%"></b></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px"><span>Now ₹9.3L</span><span>Goal ₹15L</span></div>
+        <div style="font-size:12.5px;color:var(--ink2);margin-top:10px"><b>₹6,500/month</b> · next SIP on the 5th</div></div>
+      <div class="nudge calm"><div class="nh"><i class="fa-solid fa-circle-check"></i> Plain and clear</div><p>No jargon, just your goal, your progress, and your next step.</p></div>`,
+ health:`<div class="scard"><div class="st"><i class="fa-solid fa-heart-pulse"></i> How am I doing?</div>
+        <div class="bignum" style="color:var(--teal)">Healthy</div>
+        <div style="font-size:12.5px;color:var(--ink2);margin-top:4px">Up <b>9%</b> since you began · well-diversified · on track for your goal.</div></div>
+      <div class="scard"><div class="st"><i class="fa-solid fa-lightbulb"></i> One simple tip</div>
+        <p style="font-size:12.5px;color:var(--ink2)">Keep your SIP running through ups and downs. That is what builds wealth.</p></div>`,
+ nudge:`<div class="nudge"><div class="nh"><i class="fa-solid fa-gift"></i> A smart idea for you</div>
+        <p>You recently received a bonus. A one-time top-up of <b>₹25,000</b> could bring your goal <b>about 1 year closer</b>.</p></div>
+      <div class="nudge calm"><div class="nh"><i class="fa-solid fa-shield-heart"></i> When markets fall</div>
+        <p>Your SIP quietly buys more units at lower prices. We will remind you to stay calm, not to panic.</p></div>
+      <div style="font-size:11px;color:var(--muted);text-align:center"><i class="fa-solid fa-circle-info"></i> Right message · right moment · your language</div>`,
+ talk:`<div class="scard"><div class="st"><i class="fa-solid fa-headset"></i> Your Bajaj expert</div>
+        <div style="display:flex;gap:11px;align-items:center;margin-top:4px">
+          <div class="avatar" style="width:42px;height:42px;background:linear-gradient(135deg,#0A6B50,#0C9C74)">P</div>
+          <div><div style="font-family:var(--disp);font-weight:600;font-size:14px;color:var(--navy)">Priya Sharma</div>
+          <div style="font-size:11px;color:var(--muted)">Speaks Hindi · knows Bhopal</div></div></div></div>
+      <div class="scard"><div class="st"><i class="fa-solid fa-wand-magic-sparkles"></i> She already knows you</div>
+        <p style="font-size:12.5px;color:var(--ink2);line-height:1.4">Tap to talk and Priya sees your goal and progress instantly, with <b>no repeating yourself.</b></p></div>
+      <button class="talkbtn"><i class="fa-solid fa-comments"></i> Chat / call Priya (Hindi)</button>`
+};
+function setPhone(s){
+  document.getElementById('cx-screen').innerHTML=CX[s];
+  const map={home:0,goal:1,health:2,nudge:3,talk:4};
+  document.querySelectorAll('.cxbtn').forEach((b,i)=>b.classList.toggle('active',i===map[s]));
+}
+
+/* ---------- judge ---------- */
+const TOUR=[
+ {tab:'overview',run:()=>{}, title:'The big idea, in one line',
+  text:'One FinAI brain, two faces: a simple app for the investor and a smart copilot for the distributor. Bajaj grows direct-to-customer without losing distributors; in fact, they sell more.'},
+ {tab:'overview',run:expandAll, title:'Three moves the AMC should make',
+  text:'1. Build the brain and unify the data. 2. Put an AI copilot in every distributor\'s hand. 3. Connect app and human into one journey. The cards are now expanded to show why each matters.'},
+ {tab:'copilot',run:()=>runScenario('onboard'), title:'Meet the customer and his distributor',
+  text:'Ramesh, 34, from Bhopal, a first-time investor who speaks Hindi. INQUBE Copilot routes him to Priya, a Bajaj distributor who speaks his language and knows his city.'},
+ {tab:'copilot',run:()=>runScenario('goal'), title:'Personalized from the very first goal',
+  text:'Ramesh sets a goal for his daughter\'s education. The brain builds a suitable SIP plan; Priya instantly gets a ready pitch and illustration in Hindi to share.'},
+ {tab:'ecosystem',run:()=>{connected.clear();connected.add('bank');ecoSelect('bank');}, title:'Why this is possible - the data',
+  text:'With Ramesh\'s consent, Account Aggregator brings his full money picture into one live 360 view. That single source of truth is what lets the copilot act at the right moment.'},
+ {tab:'copilot',run:()=>runScenario('bonus'), title:'The right nudge at the right moment',
+  text:'A bonus lands in Ramesh\'s account. The copilot prompts Priya to suggest a top-up, timely and personal, delivered by a human he trusts.'},
+ {tab:'copilot',run:()=>runScenario('dip'), title:'The moment that matters most',
+  text:'Markets fall and Ramesh nearly stops his SIP. The copilot alerts Priya to call and reassure him in Hindi, protecting the investor\'s future and Bajaj\'s AUM.'},
+ {tab:'investor',run:()=>setPhone('nudge'), title:'What the investor actually feels',
+  text:'Simple, goal-based, in his own language, with a trusted human one tap away. That is the customer-experience transformation, end to end.'},
+ {tab:'overview',run:highlightAsks, title:'Everything they asked for, delivered',
+  text:'All seven requirements are built into this prototype: the 3 moves, the FinAI engine, distributor augmentation, the hybrid model, unified data, CX transformation, and partnerships.'}
+];
+let ji=0;
+function renderJudge(){
+  const step=TOUR[ji];
+  setTab(step.tab);
+  if(step.run) step.run();
+  document.getElementById('j-badge').textContent='Step '+(ji+1)+' / '+TOUR.length;
+  document.getElementById('j-title').textContent=step.title;
+  document.getElementById('j-text').textContent=step.text;
+  document.getElementById('j-dots').innerHTML=TOUR.map((_,i)=>`<span class="jdot ${i===ji?'on':''}"></span>`).join('');
+  document.querySelector('.jn.prev').style.visibility = ji===0?'hidden':'visible';
+  document.querySelector('.jn.next').innerHTML = ji===TOUR.length-1 ? 'Finish <i class="fa-solid fa-flag-checkered"></i>' : 'Next <i class="fa-solid fa-arrow-right"></i>';
+}
+function judgeStart(){ji=0;document.getElementById('judge').classList.add('on');renderJudge();}
+function judgeNext(){ if(ji<TOUR.length-1){ji++;renderJudge();} else {judgeExit();} }
+function judgePrev(){ if(ji>0){ji--;renderJudge();} }
+function judgeExit(){document.getElementById('judge').classList.remove('on');}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('judge').classList.contains('on'))return;
+  if(e.key==='ArrowRight')judgeNext(); if(e.key==='ArrowLeft')judgePrev(); if(e.key==='Escape')judgeExit();
+});
+
+buildScenBar(); runScenario('onboard'); ecoSelect('bank'); setPhone('home');
+</script>
+</body>
+</html>
